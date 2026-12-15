@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,14 @@ EXCLUDED_DIRS = {
     "models",
 }
 EXCLUDED_SUFFIXES = {".sqlite", ".npy", ".gz", ".docx", ".pdf", ".pyc", ".png", ".jpg"}
+
+# Left out of the history scan: scanner output, and the SHA-256 hashes of the data files.
+HISTORY_EXCLUDES = [
+    ":(exclude,glob)**/secret_scan*",
+    ":(exclude)data/processed/build_manifest.json",
+    ":(exclude)data/raw/fetch_manifest.json",
+    ":(exclude)data/raw/fetch_log.txt",
+]
 
 
 def scanner_command() -> list[str] | None:
@@ -66,13 +75,27 @@ def tree_files() -> list[str]:
     return files
 
 
+def run_scan(cmd: list[str], files: list[str], cwd: Path) -> dict:
+    """Run detect-secrets in UTF-8 mode and return its JSON report.
+
+    Without UTF-8 mode, detect-secrets on Windows silently skips files it cannot decode (D-05).
+    """
+    out = subprocess.run(
+        [*cmd, "scan", *files],
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+        check=True,
+        env={**os.environ, "PYTHONUTF8": "1"},
+        encoding="utf-8",
+    )
+    return json.loads(out.stdout)
+
+
 def scan_tree(cmd: list[str]) -> dict:
     """Scan all project files in the working tree."""
     files = tree_files()
-    out = subprocess.run(
-        [*cmd, "scan", *files], capture_output=True, text=True, cwd=ROOT, check=True
-    )
-    report = json.loads(out.stdout)
+    report = run_scan(cmd, files, ROOT)
     report["files_scanned"] = len(files)
     return report
 
@@ -88,8 +111,7 @@ def scan_history(cmd: list[str]) -> dict:
     if probe.returncode != 0:
         return {"status": "no commits yet (history not scanned)"}
     log = subprocess.run(
-        # Same exclusion as the tree scan: secret_scan* files quote the scanner's own output.
-        [git, "log", "-p", "--all", "--no-color", "--", ".", ":(exclude,glob)**/secret_scan*"],
+        [git, "log", "-p", "--all", "--no-color", "--", ".", *HISTORY_EXCLUDES],
         capture_output=True,
         text=True,
         cwd=ROOT,
@@ -100,10 +122,7 @@ def scan_history(cmd: list[str]) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         patch = Path(tmp) / "history.patch"
         patch.write_text(log.stdout, encoding="utf-8")
-        out = subprocess.run(
-            [*cmd, "scan", str(patch)], capture_output=True, text=True, cwd=tmp, check=True
-        )
-    results = json.loads(out.stdout).get("results", {})
+        results = run_scan(cmd, [str(patch)], Path(tmp)).get("results", {})
     return {
         "status": "scanned",
         "findings": sum(len(v) for v in results.values()),

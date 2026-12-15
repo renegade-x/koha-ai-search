@@ -4,6 +4,7 @@ VectorStore, retention and the uncertainty rule)."""
 
 from __future__ import annotations
 
+import secrets
 from datetime import timedelta
 
 import pytest
@@ -237,3 +238,17 @@ def test_config_fails_fast(monkeypatch):
         )
     with pytest.raises(ConfigError):
         load_settings(overrides={"search": {"hybrid_lexical_stream": "C"}})
+
+
+def test_secret_scan_reads_non_ascii_files(tmp_path):
+    """D-05: a key in a file with non-ASCII text must be found on every platform."""
+    from scan_secrets import run_scan, scanner_command
+
+    cmd = scanner_command()
+    if cmd is None:
+        pytest.skip("detect-secrets not installed")
+    planted = secrets.token_hex(20)  # random, created at run time
+    # U+0101 and U+201D contain bytes that the Windows cp1252 codec cannot decode.
+    text = f'title = "\u0101 \u201d"\napi_key = "{planted}"\n'
+    (tmp_path / "sample.py").write_text(text, encoding="utf-8")
+    assert run_scan(cmd, ["sample.py"], tmp_path)["results"]
