@@ -1,0 +1,12 @@
+{
+  "provider": "sbert_local",
+  "model_version": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4",
+  "indexed": 7739,
+  "skipped_short_text": 2,
+  "build_seconds": 764.489,
+  "cold_start_ms": 73904.7,
+  "rss_mb_before_model": 37.6,
+  "rss_mb_after_build": 838.9,
+  "index_size_bytes": 11949521,
+  "catalog_records": 8000
+}

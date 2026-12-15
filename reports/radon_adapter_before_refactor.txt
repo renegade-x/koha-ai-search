@@ -1,0 +1,22 @@
+# radon cc -s, adapter.py BEFORE refactoring (2026-12-11T19:50Z)
+src/kohasearch/search/adapter.py
+    M 136:4 SearchAdapter.search - F (59)
+    C 66:0 SearchAdapter - C (13)
+    M 118:4 SearchAdapter._semantic_call - B (7)
+    M 108:4 SearchAdapter.warm_up - A (4)
+    C 59:0 SemanticOutcome - A (1)
+    M 69:4 SearchAdapter.__init__ - A (1)
+    M 104:4 SearchAdapter.ai_enabled - A (1)
+    M 378:4 SearchAdapter.close - A (1)
+
+# radon raw (SLOC)
+src/kohasearch/search/adapter.py
+    LOC: 380
+    LLOC: 213
+    SLOC: 328
+    Comments: 12
+    Single comments: 18
+    Multi: 6
+    Blank: 28
+# radon mi
+src/kohasearch/search/adapter.py - A (30.51)

@@ -1,0 +1,1738 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\koha-ai-search
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, timeout-2.4.0
+timeout: 300.0s
+timeout method: thread
+timeout func_only: False
+collected 75 items
+
+tests\ai\test_group_f_ai_behaviour.py ........                           [ 10%]
+tests\eval\test_group_i_eval_harness.py ....                             [ 16%]
+tests\failure\test_group_e_failure_injection.py ..............           [ 34%]
+tests\integration\test_group_b_business_rules.py ...                     [ 38%]
+tests\integration\test_group_c_adapter.py ...........F                   [ 54%]
+tests\integration\test_group_d_integration_data.py .....                 [ 61%]
+tests\nonfunctional\test_group_g_nonfunctional.py ......                 [ 69%]
+tests\system\test_group_h_ui.py ...                                      [ 73%]
+tests\unit\test_components.py .............                              [ 90%]
+tests\unit\test_group_a_input_validation.py .....                        [ 97%]
+tests\unit\test_import_boundaries.py ..                                  [100%]D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B1F30>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B1A80>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018751B70>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018751C60>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+================================== FAILURES ===================================
+___________ test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt ___________
+
+tmp_path = WindowsPath('C:/Users/<user>/AppData/Local/Temp/pytest-of-<user>/pytest-31/test_tc_10b_real_provider_swap0')
+tiny_catalog = WindowsPath('C:/Users/<user>/AppData/Local/Temp/pytest-of-<user>/pytest-31/test_tc_10b_real_provider_swap0/tiny_catalog.sqlite')
+
+    @pytest.mark.it
+    @pytest.mark.real_model
+    def test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt(tmp_path, tiny_catalog):
+        from conftest import build_index, make_settings
+        from kohasearch.ai.providers import create_provider
+    
+        versions = []
+        for name in ("sbert_local", "sbert_alt"):
+            settings = make_settings(tmp_path, tiny_catalog, {"ai": {"provider": name}})
+            provider = create_provider(settings)
+            build_index(settings, provider)
+            services = build_services(settings)
+            result = services.adapter.search({"query": "safe drinking water in cities", "method": "D"})
+>           assert not result.fallback_used
+E           AssertionError: assert not True
+E            +  where True = SearchResult(run_id='2494effe-7725-4d1a-871c-61b88ac76790', method='D', status='fallback', items=[], ranked_ids=[], sh....827, 'fusion_ms': 0.025, 'visibility_ms': 0.036, 'rules_ms': 0.729, 'store_ms': 5.347, 'total_ms': 710.158}, flags=[]).fallback_used
+
+tests\integration\test_group_c_adapter.py:135: AssertionError
+---------------------------- Captured stderr call -----------------------------
+\rLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\rLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 1566.88it/s]\n\rLoading weights:   0%|          | 0/103 [00:00<?, ?it/s]\rLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 1318.05it/s]
+============================== warnings summary ===============================
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26_consistency_across_repeated_runs
+  tests\ai\test_group_f_ai_behaviour.py:53: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  tests\ai\test_group_f_ai_behaviour.py:58: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C062949D50>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C062949C60>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C062949E40>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C062949F30>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27_sensitivity_to_small_input_changes
+  tests\ai\test_group_f_ai_behaviour.py:81: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  tests\ai\test_group_f_ai_behaviour.py:87: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E788B0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E787C0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E797B0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E798A0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E794E0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:519: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E793F0>
+    super().__setattr__("_load_state_dict_pre_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28_boundary_and_rare_inputs
+  tests\ai\test_group_f_ai_behaviour.py:120: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  tests\ai\test_group_f_ai_behaviour.py:125: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7AE30>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7B010>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7BB50>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E78D60>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7BF10>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:516: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7BE20>
+    super().__setattr__("_forward_pre_hooks_with_kwargs", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_29_confidence_exactly_at_threshold
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7B880>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_29_confidence_exactly_at_threshold
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7B3D0>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E79030>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E78F40>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7B790>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7B6A0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E789A0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F010>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176EE30>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D990>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F2E0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176FC40>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176FD30>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F790>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F3D0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176EC50>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E020>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176DF30>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E2F0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170C4F0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170C310>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170CA90>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170C8B0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170D030>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170CE50>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170D4E0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170D300>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170D990>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170D7B0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170DE40>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170DC60>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170E2F0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170E110>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170E7A0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170E5C0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170EC50>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170EA70>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170F100>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170EF20>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170F5B0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170F3D0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170FA60>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170F880>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170FF10>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170FD30>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018644220>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E3E0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_30_not_enough_data_for_the_ai_feature
+  D:\koha-ai-search\.venv\Lib\site-packages\werkzeug\wsgi.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F970>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D5D0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D4E0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D3F0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D300>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F1F0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176FE20>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E890>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E7A0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D210>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C400>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176CF40>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C310>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176D030>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C5E0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F880>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176DD50>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C130>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7BD30>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7AC50>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7AB60>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A980>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_20_model_unavailable_falls_back
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A5C0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186444F0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186445E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018644F40>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645030>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645120>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645210>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186455D0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186456C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186457B0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186458A0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645D50>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645300>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645E40>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645F30>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186463E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645990>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186464D0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186465C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018646A70>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018646020>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018646B60>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_22_incomplete_input_reaching_service_layer_is_rejected[not-a-mapping]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018646C50>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0629024D0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02170FB50>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C220>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176EF20>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D17B0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D18A0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D1C60>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D1E40>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D1F30>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D2020>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D23E0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc_25_invalid_credentials_are_handled_without_leaking_the_key
+  <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D1990>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E78310>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E78130>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D16C0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D14E0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D07C0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D08B0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D04F0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0D60>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0130>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0A90>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D2B60>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D2E30>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0B80>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D2F20>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3010>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0400>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D32E0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0310>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D34C0>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3A60>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3100>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8130>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8220>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8310>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[empty]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\tokens.py:3: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8400>
+    def __init__(self, start_mark, end_mark):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0E50>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0040>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018647880>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186473D0>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A96C0>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A97B0>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AAA70>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AAB60>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217ABE20>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_11_malformed_model_response_is_handled[wrong_count]
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\scanner.py:286: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217ABF10>
+    for level in list(self.possible_simple_keys):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176C040>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176FF10>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AB4C0>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AB3D0>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AA7A0>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A94E0>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A9B70>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_c_adapter.py::test_tc_10b_real_provider_swap_sbert_local_to_sbert_alt
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\utils\_device.py:118: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A9C60>
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  tests\nonfunctional\test_group_g_nonfunctional.py:28: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A890>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A6B0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018644040>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186447C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D25C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D26B0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A110>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A200>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186474C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186475B0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D05E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D06D0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0220>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3880>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018645C60>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186472E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A98A0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A9990>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AAC50>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AAD40>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B0040>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B0130>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A9030>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8F40>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018647970>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018647100>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AA110>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217AB2E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B15D0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B16C0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B17B0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B18A0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B2110>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B2890>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738130>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738400>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187384F0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187385E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187389A0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738B80>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738C70>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738D60>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187386D0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018739300>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187393F0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187394E0>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  D:\koha-ai-search\.venv\Lib\site-packages\yaml\error.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3E20>
+    def __init__(self, name, index, line, column, buffer, pointer):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  tests\nonfunctional\test_group_g_nonfunctional.py:39: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C06294AE30>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C06294AD40>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176FA60>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176F4C0>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176E980>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C02176EA70>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A8A90>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217A9F30>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B1E40>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B22F0>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3D30>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  D:\koha-ai-search\.venv\Lib\site-packages\torch\nn\modules\module.py:512: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B1C60>
+    super().__setattr__("_forward_hooks", OrderedDict())
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[slow]
+  tests\nonfunctional\test_group_g_nonfunctional.py:64: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+  C:\Python314\Lib\fractions.py:368: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A3E0>
+    obj = super(Fraction, cls).__new__(cls)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+  C:\Python314\Lib\fractions.py:368: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016E7A4D0>
+    obj = super(Fraction, cls).__new__(cls)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+  C:\Python314\Lib\fractions.py:368: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3F10>
+    obj = super(Fraction, cls).__new__(cls)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+  C:\Python314\Lib\fractions.py:368: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D35B0>
+    obj = super(Fraction, cls).__new__(cls)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[slow]
+  C:\Python314\Lib\threading.py:144: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016BCDA80>
+    return _CRLock(*args, **kwargs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[slow]
+  C:\Python314\Lib\threading.py:144: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016BCDB70>
+    return _CRLock(*args, **kwargs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3A60>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B0220>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B36A0>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3C40>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3970>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_35_ai_results_are_clearly_labelled
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\idtracking.py:124: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B0310>
+    stores: t.Set[str] = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_37_user_can_accept_edit_reject_or_regenerate
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\nodes.py:129: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3790>
+    def __init__(self, *fields: t.Any, **attributes: t.Any) -> None:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_37_user_can_accept_edit_reject_or_regenerate
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\nodes.py:129: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018647A60>
+    def __init__(self, *fields: t.Any, **attributes: t.Any) -> None:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_37_user_can_accept_edit_reject_or_regenerate
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\nodes.py:129: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873A6B0>
+    def __init__(self, *fields: t.Any, **attributes: t.Any) -> None:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_group_h_ui.py::test_tc_37_user_can_accept_edit_reject_or_regenerate
+  D:\koha-ai-search\.venv\Lib\site-packages\jinja2\nodes.py:129: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873AA70>
+    def __init__(self, *fields: t.Any, **attributes: t.Any) -> None:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D0F40>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B0D60>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873BB50>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738A90>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018738040>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873B4C0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873B6A0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187504F0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187505E0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187506D0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187507C0>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018750C70>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018750D60>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018751A80>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_input_validation.py::test_tc_03_wrong_data_type_is_rejected
+  C:\Python314\Lib\ast.py:280: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018751030>
+    def iter_child_nodes(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_rules_and_catalog_do_not_import_ai
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187525C0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_rules_and_catalog_do_not_import_ai
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187526B0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_rules_and_catalog_do_not_import_ai
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0187527A0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_rules_and_catalog_do_not_import_ai
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018752890>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D36A0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0217D3D30>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016BCDF30>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C016BCCB80>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B3F10>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186B32E0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018739E40>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C01873A110>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C0186471F0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018644E50>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018750E50>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_import_boundaries.py::test_business_and_web_layers_do_not_import_concrete_providers
+  C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001C018750F40>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: D:\koha-ai-search\reports\junit.xml -----------
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
+Name                                         Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------
+src\kohasearch\ai\indexer.py                    92      3     16      2    95%   45, 142-143
+src\kohasearch\ai\provider.py                   51      0     16      0   100%
+src\kohasearch\ai\providers\__init__.py         21      3      8      2    83%   25-27, 44
+src\kohasearch\ai\providers\fake.py             67      3     28      3    94%   80, 84, 86
+src\kohasearch\ai\providers\remote_stub.py      26      0      2      0   100%
+src\kohasearch\ai\providers\sbert_alt.py         4      4      0      0     0%   7-15
+src\kohasearch\ai\providers\sbert_local.py      45      4      8      1    91%   37->39, 40-41, 71-72
+src\kohasearch\ai\registry.py                    9      1      0      0    89%   18
+src\kohasearch\ai\vector_store.py               91      4      8      2    94%   84-85, 99, 149
+src\kohasearch\rules\privacy.py                 39      0      8      1    98%   49->59
+src\kohasearch\rules\sanitise.py                27      0      0      0   100%
+src\kohasearch\rules\uncertainty.py             31      0     14      0   100%
+src\kohasearch\rules\validation.py              62      5     28      5    89%   58, 79, 94, 98, 102
+src\kohasearch\rules\visibility.py              60      0     24      0   100%
+src\kohasearch\search\adapter.py               202      8     36      2    96%   142, 145-146, 185, 357-360
+src\kohasearch\search\lexical.py                61      5     20      5    88%   42, 65, 78, 93, 111
+src\kohasearch\search\models.py                 39      0      0      0   100%
+src\kohasearch\search\rank_fusion.py            41      0     14      0   100%
+src\kohasearch\sidecar\repositories.py         138     10      6      1    92%   75-79, 111-115, 197, 210-214
+----------------------------------------------------------------------------------------
+TOTAL                                         1106     50    236     24    94%
+
+4 empty files skipped.
+Coverage HTML written to dir reports/coverage_html
+Coverage XML written to file reports/coverage.xml
+=========== 1 failed, 74 passed, 279 warnings in 125.47s (0:02:05) ============
+
+real	2m10.229s
+user	0m0.000s
+sys	0m0.030s

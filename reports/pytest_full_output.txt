@@ -1,0 +1,141 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\koha-ai-search
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, timeout-2.4.0
+timeout: 300.0s
+timeout method: thread
+timeout func_only: False
+collected 75 items
+
+tests\ai\test_group_f_ai_behaviour.py ........                           [ 10%]
+tests\eval\test_group_i_eval_harness.py ....                             [ 16%]
+tests\failure\test_group_e_failure_injection.py ..............           [ 34%]
+tests\integration\test_group_b_business_rules.py ...                     [ 38%]
+tests\integration\test_group_c_adapter.py ............                   [ 54%]
+tests\integration\test_group_d_integration_data.py .....                 [ 61%]
+tests\nonfunctional\test_group_g_nonfunctional.py ......                 [ 69%]
+tests\system\test_group_h_ui.py ...                                      [ 73%]
+tests\unit\test_components.py .............                              [ 90%]
+tests\unit\test_group_a_input_validation.py .....                        [ 97%]
+tests\unit\test_import_boundaries.py ..C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A5030>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A48B0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55A4D0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55AE30>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A4310>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A4040>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55BB50>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55B1F0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A7D30>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A58A0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A833F10>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A831120>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                                  [100%]D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778D15FB50>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778D15F880>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A830B80>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A8335B0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+============================== warnings summary ===============================
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26_consistency_across_repeated_runs
+  tests\ai\test_group_f_ai_behaviour.py:53: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_26b_consistency_real_model
+  tests\ai\test_group_f_ai_behaviour.py:58: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27_sensitivity_to_small_input_changes
+  tests\ai\test_group_f_ai_behaviour.py:81: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_27b_sensitivity_real_model
+  tests\ai\test_group_f_ai_behaviour.py:87: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28_boundary_and_rare_inputs
+  tests\ai\test_group_f_ai_behaviour.py:120: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc_28b_boundary_and_rare_inputs_real_model
+  tests\ai\test_group_f_ai_behaviour.py:125: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.ai
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31_response_time_target
+  tests\nonfunctional\test_group_g_nonfunctional.py:28: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_31b_response_time_real_model
+  tests\nonfunctional\test_group_g_nonfunctional.py:39: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[ok]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc_32_concurrent_users[slow]
+  tests\nonfunctional\test_group_g_nonfunctional.py:64: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.nf
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----------- generated xml file: D:\koha-ai-search\reports\junit.xml -----------
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
+Name                                         Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------
+src\kohasearch\ai\indexer.py                    92      3     16      2    95%   45, 142-143
+src\kohasearch\ai\provider.py                   51      0     16      0   100%
+src\kohasearch\ai\providers\__init__.py         21      1      8      1    93%   44
+src\kohasearch\ai\providers\fake.py             67      3     28      3    94%   80, 84, 86
+src\kohasearch\ai\providers\remote_stub.py      26      0      2      0   100%
+src\kohasearch\ai\providers\sbert_alt.py         4      0      0      0   100%
+src\kohasearch\ai\providers\sbert_local.py      45      4      8      1    91%   37->39, 40-41, 71-72
+src\kohasearch\ai\registry.py                    9      1      0      0    89%   18
+src\kohasearch\ai\vector_store.py               91      4      8      2    94%   84-85, 99, 149
+src\kohasearch\rules\privacy.py                 39      0      8      1    98%   49->59
+src\kohasearch\rules\sanitise.py                27      0      0      0   100%
+src\kohasearch\rules\uncertainty.py             31      0     14      0   100%
+src\kohasearch\rules\validation.py              62      5     28      5    89%   58, 79, 94, 98, 102
+src\kohasearch\rules\visibility.py              60      0     24      0   100%
+src\kohasearch\search\adapter.py               202      8     36      2    96%   142, 145-146, 185, 357-360
+src\kohasearch\search\lexical.py                61      5     20      5    88%   42, 65, 78, 93, 111
+src\kohasearch\search\models.py                 39      0      0      0   100%
+src\kohasearch\search\rank_fusion.py            41      0     14      0   100%
+src\kohasearch\sidecar\repositories.py         138     10      6      1    92%   75-79, 111-115, 197, 210-214
+----------------------------------------------------------------------------------------
+TOTAL                                         1106     44    236     23    95%
+
+4 empty files skipped.
+Coverage XML written to file reports/coverage.xml
+================= 75 passed, 10 warnings in 146.29s (0:02:26) =================

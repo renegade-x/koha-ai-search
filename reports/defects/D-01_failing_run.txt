@@ -1,0 +1,15 @@
+        d2 = services.sidecar.decisions_for_candidate(second)
+        assert d1[0]["outcome"] == "accepted" and d1[0]["reviewer_id"] == "librarian-7" and d1[0]["reviewed_at"]
+        assert d2[0]["outcome"] == "note_edited"
+>       assert d2[0]["note"] == "Related: covers water quality, not cities"  # corrected value kept
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'Related cove...y, not cities' == 'Related: cov...y, not cities'
+E         
+E         - Related: covers water quality, not cities
+E         ?        -
+E         + Related covers water quality, not cities
+
+tests\integration\test_group_d_integration_data.py:83: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_group_d_integration_data.py::test_tc_18_human_review_decision_is_saved_as_feedback
+1 failed in 0.50s

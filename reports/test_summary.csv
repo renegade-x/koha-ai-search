@@ -1,0 +1,11 @@
+group,total,passed,failed,blocked,not_run
+A: Input validation,5,5,0,0,0
+B: Business rules,3,3,0,0,0
+C: AI component and adapter,6,6,0,0,0
+D: Integration and data,5,5,0,0,0
+E: Failure injection,6,6,0,0,0
+F: AI-specific behavior,5,5,0,0,0
+G: Non-functional and security,4,4,0,0,0
+H: User interface,3,3,0,0,0
+I: Evaluation harness,2,2,0,0,0
+Total,39,39,0,0,0

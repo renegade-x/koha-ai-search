@@ -1,0 +1,4 @@
+# ruff check + ruff format --check (2026-12-15T14:38Z)
+ruff 0.17.7
+All checks passed!
+65 files already formatted

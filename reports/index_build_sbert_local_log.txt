@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 1182.61it/s]
+provider=sbert_local cold start 73905 ms (includes model load, measured 73.9 s)
+{
+  "provider": "sbert_local",
+  "model_version": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4",
+  "indexed": 7739,
+  "skipped_short_text": 2,
+  "build_seconds": 764.489,
+  "cold_start_ms": 73904.7,
+  "rss_mb_before_model": 37.6,
+  "rss_mb_after_build": 838.9,
+  "index_size_bytes": 11949521,
+  "catalog_records": 8000
+}
+
+real	14m1.945s
+user	0m0.031s
+sys	0m0.031s

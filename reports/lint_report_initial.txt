@@ -1,0 +1,14 @@
+# ruff check, FIRST run on the draft code (before fixes), 2026-12-11T19:48Z
+ruff 0.17.7
+80	E501	[ ] line-too-long
+ 8	I001	[*] unsorted-imports
+ 5	S603	[ ] subprocess-without-shell-equals-true
+ 3	N818	[ ] exception-class-without-error-suffix
+ 1	S311	[ ] suspicious-non-cryptographic-random-usage
+ 1	S310	[ ] suspicious-url-open-usage
+Found 98 errors.
+[*] 8 fixable with `--fix`.
+
+   |
+
+37 files would be reformatted, 26 files already formatted

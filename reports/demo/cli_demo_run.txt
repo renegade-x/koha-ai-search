@@ -1,0 +1,43 @@
+===== method A: 'books about growing vegetables at home' =====
+run 63b7346f-0e88-4ac7-b819-c779dca391a1 method A status empty
+latency ms: {'validate_ms': 0.114, 'lexical_ms': 1.517, 'semantic_ms': 0.009, 'fusion_ms': 0.015, 'visibility_ms': 0.03, 'rules_ms': 0.003, 'store_ms': 3.607, 'total_ms': 5.468}
+===== method B: 'books about growing vegetables at home' =====
+run 9566d873-45e7-40cc-9767-55dabd14d7d8 method B status ok
+  1. [Exact match] Growing vegetables for home and market / Mike Nichols (#5998)
+  2. [Exact match] Bake a snake / Gerald Hunter (#7548)
+  3. [Exact match] The vegetable gardener's bible / Edward C. Smith (#7338)
+  4. [Exact match] Food to grow / Frankie Flowers (#2645)
+  5. [Exact match] Vegetable Kingdom / Bryant Terry (#4186)
+  6. [Exact match] Israeli soul / Michael Solomonov (#3550)
+  7. [Exact match] The country house kitchen garden, 1600-1960 / C. Anne Wilson (#2827)
+  8. [Exact match] Photon-Vegetation Interactions / Ranga B. Myneni (#3712)
+  9. [Exact match] The art of French vegetable gardening / Louisa Jones (#3359)
+ 10. [Exact match] Dehydrating / Una Jean W. Peterson (#1301)
+latency ms: {'validate_ms': 0.109, 'lexical_ms': 2.109, 'semantic_ms': 0.009, 'fusion_ms': 0.624, 'visibility_ms': 1.612, 'rules_ms': 0.113, 'store_ms': 15.11, 'total_ms': 20.4}
+===== method C: 'books about growing vegetables at home' =====
+run 3ce9196a-51e0-4b58-8901-3085aee20be9 method C status ok
+  1. [AI related (tentative)] Growing vegetables for home and market / Mike Nichols (#5998)
+  2. [AI related (tentative)] The vegetable gardener's bible / Edward C. Smith (#7338)
+  3. [AI related (tentative)] The country house kitchen garden, 1600-1960 / C. Anne Wilson (#2827)
+  4. [AI related (tentative)] The 4 foot farm blueprint / Bob Jones University Press (#5129)
+  5. [AI related (tentative)] Food to grow / Frankie Flowers (#2645)
+  6. [AI related (tentative)] The art of French vegetable gardening / Louisa Jones (#3359)
+  7. [AI related (tentative)] Plant Life / Susan Berry; Steve Bradley (#2205)
+  8. [AI related (tentative)] Fruit and Vegetable Products 1991 / Rand McNally (#1157)
+  9. [AI related (tentative)] Vegetable gardening the Colonial Williamsburg way / Wesley Greene (#2013)
+ 10. [AI related (tentative)] Me and my veggies / Isaac Whitlatch (#7109)
+latency ms: {'validate_ms': 0.131, 'lexical_ms': 0.002, 'semantic_ms': 32.371, 'fusion_ms': 0.736, 'visibility_ms': 2.59, 'rules_ms': 0.247, 'store_ms': 5.044, 'total_ms': 41.685}
+===== method D: 'books about growing vegetables at home' =====
+run 09372335-0adb-44e7-b340-ae0743f00f19 method D status ok
+  1. [AI related (tentative)] Growing vegetables for home and market / Mike Nichols (#5998)
+  2. [AI related (tentative)] The vegetable gardener's bible / Edward C. Smith (#7338)
+  3. [AI related (tentative)] The country house kitchen garden, 1600-1960 / C. Anne Wilson (#2827)
+  4. [AI related (tentative)] The 4 foot farm blueprint / Bob Jones University Press (#5129)
+  5. [AI related (tentative)] Food to grow / Frankie Flowers (#2645)
+45 tentative AI match(es) sent to librarian review
+latency ms: {'validate_ms': 0.107, 'lexical_ms': 1.35, 'semantic_ms': 22.822, 'fusion_ms': 0.717, 'visibility_ms': 2.177, 'rules_ms': 0.421, 'store_ms': 16.552, 'total_ms': 45.189}
+===== D with branch MAIN: 'history of ancient rome' =====
+run f3287361-b42c-45ea-8c76-ad0a1b1bff58 method D status ok
+  1. [Exact match] Prostitutes and Matrons in the Roman World / Anise K. Strong (#4413)
+14 tentative AI match(es) sent to librarian review
+latency ms: {'validate_ms': 0.103, 'lexical_ms': 1.956, 'semantic_ms': 21.691, 'fusion_ms': 0.785, 'visibility_ms': 2.235, 'rules_ms': 0.278, 'store_ms': 13.477, 'total_ms': 40.906}
