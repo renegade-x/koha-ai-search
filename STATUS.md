@@ -1,4 +1,4 @@
-# STATUS (12 Dec 2026)
+# STATUS (15 Dec 2026)
 
 ## Done and verified by real runs
 | Item | Result | Evidence |
@@ -15,11 +15,11 @@
 | Lint | `ruff check` clean; 65 files formatted | `reports/lint_report.txt` (first run: `lint_report_initial.txt`, 98 findings) |
 | Complexity | Average A (3.08). `SearchAdapter.search` went from F (59) to B (10). | `reports/radon_cc.txt`, `radon_mi.txt`, `docs/REFACTORING.md` |
 | Import graph | 33 package edges; no layering violations | `reports/import_graph.mmd`, `.dot` |
-| Secret scan (detect-secrets) | 0 findings in the working tree | `reports/secret_scan.json` |
+| Secret scan (detect-secrets) | 0 findings in the working tree and the git history | `reports/secret_scan.json` |
 | Defects | D-01 to D-04 found and fixed, each retested | `docs/DEFECT_LOG.md` |
 
 ## Not done: needs the humans
-1. **Git.** The folder is not a repository and nothing is committed. Each member commits their own parts under their own identity (`docs/CONTRIBUTIONS.md`). Fill in the "commit" cells in `DEFECT_LOG.md` and `REFACTORING.md`. After the first commits, run `python scripts/tasks.py secrets` again so the history is scanned too.
+1. **Commits by Talal.** The repository is at https://github.com/renegade-x/koha-ai-search. The first commits are all from Hassan's identity (`docs/CONTRIBUTIONS.md`). Talal reviews T06, T08, T09, T10 and T11 and commits changes from Talal's own identity.
 2. **Review the queries** in `data/eval/queries.csv`. They were drafted by a script; some are unnatural, for example Q001. Then rebuild the pool if anything changed.
 3. **Relevance judging** by two judges (`data/eval/JUDGING_GUIDE.md`), then Cohen's kappa and `data/eval/qrels.csv`. **Recall@10, nDCG@10, the paired bootstrap and the R07 gate are Not run.**
 4. **Tune the thresholds** (0.55 / 0.35 are placeholders) on **dev** labels only, and record the result in `DECISIONS.md`. With the placeholders, D shows few AI results: for the demo query "books about growing vegetables at home", 5 results were shown and 45 candidates went to Pending Review. D's 16.7% zero-result rate versus 0% for D_raw comes from this rule.

@@ -16,7 +16,7 @@ Task IDs and names are from Assignment 1. Owners follow the agreed split. **Stat
 | T10 | Run relevance and load tests | Talal | Tests and load script done; **relevance metrics wait for labels** | |
 | T11 | Review privacy and failure cases | Talal | PrivacyGuard and failure-injection tests done; human review pending | |
 | T12 | Write report and evidence log | Hassan | Evidence files produced; **report not written** | |
-| Shared | Skeleton, config, logging, CI | Shared | Done; first commit by one member, reviewed by the other | |
+| Shared | Skeleton, config, logging, CI | Shared | Done; committed by Hassan; **review by Talal pending** | |
 
 ## Commit authorship
 The first commits were all made on 15 Dec 2026 from Muhammad Hassan Khan's machine and git identity, with Claude Code as co-author. They record work already drafted on 11-12 Dec 2026, so the commit dates are not the dates the code was written. Muhammad Talal Nasir has no commits in that first set. Talal's reviews, corrections and tuning should be committed from Talal's own identity.

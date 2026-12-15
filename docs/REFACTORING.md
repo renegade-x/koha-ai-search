@@ -12,7 +12,7 @@ Evidence:
 - `reports/radon_adapter_before_refactor.txt` and `reports/radon_adapter_after_refactor.txt`.
 - Full code before and after: `docs/refactoring/adapter_before.py.txt` and `docs/refactoring/adapter_after.py.txt`.
 
-The repository had no commits at the time. Once both versions are committed, add the two commit hashes here: before (fill in), after (fill in).
+Commits: before `4ebc6df`, after `fcbeec4` (`git diff 4ebc6df fcbeec4 -- src/kohasearch/search/adapter.py`). The refactoring was done on 12 Dec 2026 before the repository had commits; the saved before and after versions were committed in order on 15 Dec 2026.
 
 ## What changed
 `search()` now reads as the list of stages. Each stage is a method with one job:
