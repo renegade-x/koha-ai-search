@@ -1,0 +1,18 @@
+# Small curated synonym list for baseline B (tuned, non-AI).
+# Written by hand by the project team (initial list drafted by Claude Code, to be
+# reviewed by Muhammad Talal Nasir, owner of T06). Keep it small. Any change must be
+# justified with DEV queries only, never the test split.
+# Each group is a set of interchangeable terms (single words, lowercase).
+groups:
+  - [car, automobile, vehicle]
+  - [kid, child, children, juvenile]
+  - [cooking, cookery, recipes]
+  - [computer, computing]
+  - [programming, coding]
+  - [medicine, medical]
+  - [film, movie, cinema]
+  - [war, warfare]
+  - [economy, economics]
+  - [ocean, sea, marine]
+  - [law, legal]
+  - [garden, gardening, horticulture]

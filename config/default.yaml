@@ -1,0 +1,58 @@
+# Non-secret settings for the Koha AI Assisted Catalog Search prototype.
+# Secrets come from environment variables only (see .env.example).
+
+ai:
+  enabled: true                 # feature flag: false = lexical (standard) search only
+  provider: sbert_local         # sbert_local | sbert_alt | fake | remote_stub
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  model_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41   # public HF commit hash, not a secret  # pragma: allowlist secret
+  alt_model_name: sentence-transformers/paraphrase-MiniLM-L3-v2
+  alt_model_revision: 4ca70771034acceecb2e72475f72050fcdde4ddc   # public HF commit hash  # pragma: allowlist secret
+  timeout_ms: 700               # R10: semantic time budget per search
+  top_k: 50                     # semantic candidates taken from the vector store
+  batch_size: 64                # indexing batch size
+  torch_threads: 1              # fixed thread count for repeatable CPU timings and outputs
+  fake_dimension: 64            # only for the fake provider used in tests
+
+search:
+  page_size: 10
+  candidate_depth: 50           # lexical candidates taken before fusion
+  hybrid_lexical_stream: A      # lexical stream inside method D: A (default, as designed) or B
+  default_method: D
+  lexical_fields: [title, author, subjects]   # summary excluded, see docs/DECISIONS.md
+  or_fallback_min_results: 3    # baseline B: switch AND to OR when AND returns fewer results
+  synonyms_file: config/synonyms.yaml
+
+fusion:
+  k: 60                         # Reciprocal Rank Fusion constant
+
+uncertainty:
+  # PLACEHOLDER values. Not tuned. Must be chosen on DEV queries only once labels
+  # exist, then recorded with a date in docs/DECISIONS.md.
+  sim_threshold_high: 0.55
+  sim_threshold_low: 0.35
+
+validation:
+  max_query_length: 256
+  max_page: 100
+  allowed_methods: [A, B, C, D]
+
+paths:
+  catalog_db: data/processed/catalog.sqlite
+  sidecar_db: data/processed/sidecar.sqlite
+  vector_dir: data/processed/vectors
+  audit_log: logs/search_audit.jsonl
+  app_log: logs/app.log
+
+retention:
+  search_days: 30               # SearchRun, SearchCandidate, SearchFeedback
+  review_days: 90               # ReviewDecision
+
+indexer:
+  allowlist_fields: [title, subtitle, author, subjects, summary]
+  min_text_chars: 25            # records with less public text are skipped (still lexical)
+  max_text_chars: 2000
+
+privacy:
+  # Field names that must never reach a provider call that leaves the process.
+  sensitive_fields: [private_note, borrowernumber, cardnumber, patron_name, email, phone, password, userid]

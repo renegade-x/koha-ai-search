@@ -1,0 +1,59 @@
+[project]
+name = "kohasearch"
+version = "0.1.0"
+description = "Faithful simulation of Koha OPAC catalog search with an AI semantic candidate path (CSE325 Assignment 3)."
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kohasearch = ["sidecar/schema.sql", "web/templates/*.html"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+# E/W pycodestyle (PEP 8), F pyflakes, I import order, N naming, B bugbear,
+# UP pyupgrade, S bandit (security), E722/BLE no bare except.
+select = ["E", "W", "F", "I", "N", "B", "UP", "S", "BLE"]
+ignore = ["S101"]   # assert is fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "N802"]
+# Scripts: seeded random is for sampling (S311); subprocess calls use fixed argument lists,
+# never a shell or user input (S603, S607); urlopen targets a fixed https URL (S310).
+"scripts/**" = ["S311", "S603", "S607", "S310"]
+# Exception names are fixed by the design brief (ProviderUnavailable, ProviderTimeout,
+# MalformedResponse), so the "Error" suffix rule is disabled for this one file.
+"src/kohasearch/ai/provider.py" = ["N818"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-ra --strict-markers"
+timeout = 300
+markers = [
+    "ut: unit test of one function or class",
+    "it: integration test across modules",
+    "st: system / end-to-end test including the web UI",
+    "ai: AI-specific test (range or threshold based)",
+    "fi: failure injection, the fault is caused on purpose",
+    "nf: non-functional test (performance, security, access control)",
+    "eval: evaluation harness test",
+    "real_model: uses the real sentence-transformers model (slow, needs the model downloaded)",
+]
+
+[tool.coverage.run]
+source = ["src/kohasearch"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

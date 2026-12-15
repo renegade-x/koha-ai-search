@@ -1,0 +1,33 @@
+# Secrets and local environment
+.env
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Large or rebuildable data (scripts rebuild them)
+data/raw/*.gz
+data/processed/catalog.sqlite
+data/processed/sidecar.sqlite
+data/processed/vectors/
+logs/
+results/
+
+# Model cache if redirected into the repo
+models/
+
+# Assignment documents and local notes (not published)
+ass1.docx
+ass2.docx
+ass11.pdf
+ass22.pdf
+ass33.pdf
+github_repo_url.txt
+brief.md
+
+# Generated coverage pages
+reports/coverage_html/
