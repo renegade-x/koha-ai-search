@@ -1,0 +1,13 @@
+task_id,owner,planned_hours_ai,planned_hours_poker,start,end,actual_hours,notes
+T01,Shared,4.2,,,,,Pin Koha version and scope
+T02,Shared,8.5,,,,,Read search code and draw baseline
+T03,Hassan,6.5,,,,,Obtain approved catalog export
+T04,Hassan,7.3,,,,,Clean public bibliographic fields
+T05,Hassan,14.7,,,,,Create and judge query set
+T06,Talal,8.5,,,,,Tune traditional baseline
+T07,Hassan,12.5,,,,,Build embedding index
+T08,Talal,14.7,,,,,Connect search adapter and fusion
+T09,Talal,9.5,,,,,Add validation and fallback
+T10,Talal,14.7,,,,,Run relevance and load tests
+T11,Talal,7.3,,,,,Review privacy and failure cases
+T12,Hassan,14.3,,,,,Write report and evidence log
