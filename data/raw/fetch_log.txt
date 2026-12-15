@@ -1,0 +1,28 @@
+works: read=100000 kept=12324 with_body=4324 54s
+works: read=200000 kept=15572 with_body=7572 87s
+works: read=300000 kept=18307 with_body=10307 120s
+works: read=400000 kept=22885 with_body=14885 183s
+works: read=500000 kept=24956 with_body=16956 213s
+works: read=600000 kept=29116 with_body=21116 254s
+works: read=700000 kept=32957 with_body=24957 292s
+works: read=800000 kept=35112 with_body=27112 331s
+{
+  "works": {
+    "source_url": "https://openlibrary.org/data/ol_dump_works_latest.txt.gz",
+    "resolved_url": "https://ia800603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_works_2026-11-30.txt.gz",
+    "lines_read": 859562,
+    "candidates_kept": 38000,
+    "candidates_with_text": 30000,
+    "fetched_at_utc": "2026-12-11T19:29:54+00:00",
+    "output_sha256": "3ce2ec08f92e692f62a33cec0d78217009862a4c92cfc88aa9124c005e6b44ab"
+  },
+  "authors": {
+    "source_url": "https://openlibrary.org/data/ol_dump_authors_latest.txt.gz",
+    "resolved_url": "https://ia800603.us.archive.org/1/items/ol_dump_2026-11-30/ol_dump_authors_2026-11-30.txt.gz",
+    "lines_read": 15635340,
+    "authors_needed": 39395,
+    "authors_found": 39391,
+    "fetched_at_utc": "2026-12-11T20:04:43+00:00",
+    "output_sha256": "dcac4b22e19d06fc15c3e648d48430e6d2a880fb466ca76bce82b07b8a751559"
+  }
+}

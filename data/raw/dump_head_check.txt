@@ -1,0 +1,9 @@
+# HEAD check of the resolved dump URLs (2026-12-11T22:06Z)
+## works
+HTTP/1.1 200 OK
+Content-Length: 4123004703
+Last-Modified: Thu, 03 Dec 2026 10:39:34 GMT
+## authors
+HTTP/1.1 200 OK
+Content-Length: 793263272
+Last-Modified: Thu, 03 Dec 2026 11:04:10 GMT

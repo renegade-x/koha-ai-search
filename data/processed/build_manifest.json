@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "n": 8000,
+    "seed": 42
+  },
+  "inputs": {
+    "ol_works_candidates.jsonl.gz": "3ce2ec08f92e692f62a33cec0d78217009862a4c92cfc88aa9124c005e6b44ab",
+    "ol_authors_subset.jsonl.gz": "dcac4b22e19d06fc15c3e648d48430e6d2a880fb466ca76bce82b07b8a751559"
+  },
+  "outputs": {
+    "catalog.sqlite": "05ef87c8cb7ffe0aae21d0363bf9d9f6a040d73e2eed7c55452ef88ad5e20c4c"
+  },
+  "sqlite_version": "3.50.4",
+  "python": "3.14.5"
+}

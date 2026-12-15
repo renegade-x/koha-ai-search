@@ -1,0 +1,180 @@
+{
+  "parameters": {
+    "n": 8000,
+    "seed": 42,
+    "max_summary_chars": 1000,
+    "min_rich_summary_chars": 40
+  },
+  "authors_resolved": 39391,
+  "summaries_trimmed": 5209,
+  "works_read": 38000,
+  "dropped": {
+    "author_name_not_resolved": 7,
+    "empty_or_junk_title": 17,
+    "title_too_long": 34
+  },
+  "clean_records": 37942,
+  "pool": {
+    "rich": 26361,
+    "sparse": 11581
+  },
+  "near_duplicate_records_added": 20,
+  "final": {
+    "records": 8000,
+    "rich": 6899,
+    "sparse": 1101,
+    "suppressed": 259,
+    "items": 16061,
+    "items_withdrawn": 818,
+    "items_notforloan": 499,
+    "records_with_private_note": 10,
+    "authors_with_multiple_records": 144,
+    "topic_distribution": {
+      "art_music": 500,
+      "business_economics": 494,
+      "children_juvenile": 497,
+      "cooking_food": 278,
+      "engineering_technology": 385,
+      "fiction_literature": 522,
+      "health_medicine": 490,
+      "history": 526,
+      "law_politics": 510,
+      "nature_travel": 460,
+      "other": 1327,
+      "programming_computers": 437,
+      "religion_philosophy": 493,
+      "science": 488,
+      "social_sciences": 496,
+      "sports_recreation": 97
+    },
+    "items_per_branch": {
+      "MAIN": 4015,
+      "NORTH": 3963,
+      "SCI": 4131,
+      "SOUTH": 3952
+    },
+    "top_subjects": [
+      [
+        "history",
+        730
+      ],
+      [
+        "juvenile literature",
+        511
+      ],
+      [
+        "fiction",
+        377
+      ],
+      [
+        "biography",
+        356
+      ],
+      [
+        "nonfiction",
+        319
+      ],
+      [
+        "politics and government",
+        237
+      ],
+      [
+        "congresses",
+        162
+      ],
+      [
+        "juvenile fiction",
+        156
+      ],
+      [
+        "philosophy",
+        147
+      ],
+      [
+        "social conditions",
+        145
+      ],
+      [
+        "description and travel",
+        142
+      ],
+      [
+        "social aspects",
+        142
+      ],
+      [
+        "travel",
+        131
+      ],
+      [
+        "children's fiction",
+        123
+      ],
+      [
+        "mathematics",
+        111
+      ],
+      [
+        "christianity",
+        109
+      ],
+      [
+        "general",
+        107
+      ],
+      [
+        "management",
+        104
+      ],
+      [
+        "education",
+        103
+      ],
+      [
+        "bible",
+        101
+      ],
+      [
+        "economic conditions",
+        100
+      ],
+      [
+        "law and legislation",
+        96
+      ],
+      [
+        "science",
+        95
+      ],
+      [
+        "psychology",
+        94
+      ],
+      [
+        "pictorial works",
+        93
+      ],
+      [
+        "engineering",
+        89
+      ],
+      [
+        "religion",
+        88
+      ],
+      [
+        "exhibitions",
+        88
+      ],
+      [
+        "women",
+        86
+      ],
+      [
+        "history and criticism",
+        86
+      ]
+    ],
+    "distinct_subjects": 18308
+  }
+}
