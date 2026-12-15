@@ -1,0 +1,85 @@
+query_id,source_biblionumber,template
+Q001,4658,"first 5 title words, one adjacent-letter swap in longest word"
+Q002,2900,"first 5 title words, one adjacent-letter swap in longest word"
+Q003,1413,title (max 8 words) + first author surname
+Q004,3896,one subject heading used by 3+ records
+Q005,5456,one subject heading used by 3+ records
+Q006,1115,"first 5 title words, one adjacent-letter swap in longest word"
+Q007,1992,template: a good introduction to {a}
+Q008,1836,subject heading used by at most 2 records
+Q009,7789,first two content words of title
+Q010,3495,template: a good introduction to {a}
+Q011,3850,title (max 8 words) + first author surname
+Q012,4485,one subject heading used by 3+ records
+Q013,1184,"first 5 title words, one adjacent-letter swap in longest word"
+Q014,1534,"first 5 title words, one adjacent-letter swap in longest word"
+Q015,104,title (max 8 words) + first author surname
+Q016,7579,first two content words of title
+Q017,7538,first two content words of title
+Q018,3089,subject heading used by at most 2 records
+Q019,4115,first two content words of title
+Q020,5979,title (max 8 words) + first author surname
+Q021,3045,one subject heading used by 3+ records
+Q022,2507,subject heading used by at most 2 records
+Q023,7234,subject heading used by at most 2 records
+Q024,4416,"first 5 title words, one adjacent-letter swap in longest word"
+Q025,7977,template: books that explain {a} for beginners
+Q026,4154,title (max 8 words) + first author surname
+Q027,2432,one subject heading used by 3+ records
+Q028,1497,template: a good introduction to {a}
+Q029,3376,title (max 8 words) + first author surname
+Q030,7915,subject heading used by at most 2 records
+Q031,3526,first two content words of title
+Q032,7141,"first 5 title words, one adjacent-letter swap in longest word"
+Q033,1235,one subject heading used by 3+ records
+Q034,7678,subject heading used by at most 2 records
+Q035,7814,one subject heading used by 3+ records
+Q036,6867,template: what should I read to understand {a} and {b}
+Q037,3855,template: something to read about {a} in the context of {b}
+Q038,2907,subject heading used by at most 2 records
+Q039,4175,title (max 8 words) + first author surname
+Q040,1013,template: something to read about {a} in the context of {b}
+Q041,798,title (max 8 words) + first author surname
+Q042,3374,title (max 8 words) + first author surname
+Q043,1962,subject heading used by at most 2 records
+Q044,1039,"first 5 title words, one adjacent-letter swap in longest word"
+Q045,3207,first two content words of title
+Q046,6188,one subject heading used by 3+ records
+Q047,904,one subject heading used by 3+ records
+Q048,134,first two content words of title
+Q049,3667,one subject heading used by 3+ records
+Q050,2964,first two content words of title
+Q051,1170,"first 5 title words, one adjacent-letter swap in longest word"
+Q052,2480,subject heading used by at most 2 records
+Q053,707,"first 5 title words, one adjacent-letter swap in longest word"
+Q054,5996,template: I am looking for a book about {a} and {b}
+Q055,7739,one subject heading used by 3+ records
+Q056,7489,subject heading used by at most 2 records
+Q057,2210,first two content words of title
+Q058,4339,first two content words of title
+Q059,2517,first two content words of title
+Q060,6723,title (max 8 words) + first author surname
+Q061,3980,template: something to read about {a} in the context of {b}
+Q062,2162,one subject heading used by 3+ records
+Q063,684,"first 5 title words, one adjacent-letter swap in longest word"
+Q064,7691,"first 5 title words, one adjacent-letter swap in longest word"
+Q065,5997,title (max 8 words) + first author surname
+Q066,5782,template: a good introduction to {a}
+Q067,3340,title (max 8 words) + first author surname
+Q068,7491,first two content words of title
+Q069,4564,subject heading used by at most 2 records
+Q070,6207,subject heading used by at most 2 records
+Q071,2346,template: books that explain {a} for beginners
+Q072,6582,title (max 8 words) + first author surname
+Q073,2294,"first 5 title words, one adjacent-letter swap in longest word"
+Q074,7507,first two content words of title
+Q075,92,"first 5 title words, one adjacent-letter swap in longest word"
+Q076,3827,title (max 8 words) + first author surname
+Q077,1947,subject heading used by at most 2 records
+Q078,6922,one subject heading used by 3+ records
+Q079,2300,subject heading used by at most 2 records
+Q080,2139,template: books that explain {a} for beginners
+Q081,3378,template: I am looking for a book about {a} and {b}
+Q082,6443,template: I am looking for a book about {a} and {b}
+Q083,45,first two content words of title
+Q084,1395,one subject heading used by 3+ records
