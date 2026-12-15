@@ -1,0 +1,56 @@
+{
+  "note": "Synthetic test records. Text is real Open Library data; flags are synthetic.",
+  "private_note_value": "PATRON-NOTE-DO-NOT-INDEX synthetic test value, never index or display",
+  "branch_filter_test": {
+    "filtered_branch": "MAIN",
+    "records_only_at": "SCI"
+  },
+  "suppressed": [
+    1210,
+    4395,
+    4526,
+    4994,
+    6120,
+    6355,
+    6362,
+    6853,
+    6984,
+    7654
+  ],
+  "withdrawn_only": [
+    1020,
+    1428,
+    2203,
+    2302,
+    4332,
+    4596,
+    4622,
+    5069,
+    5642,
+    5863
+  ],
+  "branch_only_SCI": [
+    1064,
+    1087,
+    1316,
+    1567,
+    1864,
+    4134,
+    6550,
+    6773,
+    7555,
+    7983
+  ],
+  "private_note": [
+    365,
+    1505,
+    3087,
+    3536,
+    3918,
+    6278,
+    6740,
+    7057,
+    7116,
+    7445
+  ]
+}

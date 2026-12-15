@@ -1,0 +1,8 @@
+query_id,biblionumber,relevance
+T01,1,1
+T01,12,1
+T01,2,1
+T02,3,1
+T03,5,1
+T04,10,1
+T04,4,0

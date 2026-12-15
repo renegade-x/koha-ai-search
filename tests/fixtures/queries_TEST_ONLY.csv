@@ -1,0 +1,5 @@
+query_id,group,query_text,split,drafted_by,notes
+T01,long_natural,safe drinking water for people in cities,test,test fixture,TEST ONLY - never used for reporting
+T02,short_title,history rome,test,test fixture,TEST ONLY - never used for reporting
+T03,subject,programming,test,test fixture,TEST ONLY - never used for reporting
+T04,rare_topic,gardening with kids,test,test fixture,TEST ONLY - never used for reporting
