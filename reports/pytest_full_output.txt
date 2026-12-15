@@ -7,64 +7,28 @@ plugins: anyio-4.16.0, cov-7.1.0, timeout-2.4.0
 timeout: 300.0s
 timeout method: thread
 timeout func_only: False
-collected 75 items
+collected 76 items
 
 tests\ai\test_group_f_ai_behaviour.py ........                           [ 10%]
-tests\eval\test_group_i_eval_harness.py ....                             [ 16%]
+tests\eval\test_group_i_eval_harness.py ....                             [ 15%]
 tests\failure\test_group_e_failure_injection.py ..............           [ 34%]
 tests\integration\test_group_b_business_rules.py ...                     [ 38%]
-tests\integration\test_group_c_adapter.py ............                   [ 54%]
-tests\integration\test_group_d_integration_data.py .....                 [ 61%]
-tests\nonfunctional\test_group_g_nonfunctional.py ......                 [ 69%]
-tests\system\test_group_h_ui.py ...                                      [ 73%]
-tests\unit\test_components.py .............                              [ 90%]
+tests\integration\test_group_c_adapter.py ............                   [ 53%]
+tests\integration\test_group_d_integration_data.py .....                 [ 60%]
+tests\nonfunctional\test_group_g_nonfunctional.py ......                 [ 68%]
+tests\system\test_group_h_ui.py ...                                      [ 72%]
+tests\unit\test_components.py ..............                             [ 90%]
 tests\unit\test_group_a_input_validation.py .....                        [ 97%]
-tests\unit\test_import_boundaries.py ..C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A5030>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A48B0>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55A4D0>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55AE30>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A4310>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A4040>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55BB50>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779C55B1F0>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A7D30>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778C9A58A0>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A833F10>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A831120>
-  return compile(source, filename, mode, flags,
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-                                  [100%]D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778D15FB50>
+tests\unit\test_import_boundaries.py ..                                  [100%]D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A3F2C81120>
   gc.collect()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001778D15F880>
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A3F2C80F40>
   gc.collect()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A830B80>
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A3F2A795D0>
   gc.collect()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001779A8335B0>
+D:\koha-ai-search\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001A3F2A796C0>
   gc.collect()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 
@@ -138,4 +102,4 @@ TOTAL                                         1106     44    236     23    95%
 
 4 empty files skipped.
 Coverage XML written to file reports/coverage.xml
-================= 75 passed, 10 warnings in 146.29s (0:02:26) =================
+================= 76 passed, 10 warnings in 155.62s (0:02:35) =================

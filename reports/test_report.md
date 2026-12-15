@@ -34,8 +34,8 @@ Source: `reports/junit.xml`
 | TC-28 | Pass | test_tc_28_boundary_and_rare_inputs (Pass)<br>test_tc_28b_boundary_and_rare_inputs_real_model (Pass) | statuses=empty,empty,empty,ok,ok,ok<br>statuses=ok,empty,empty,empty,empty,ok |
 | TC-29 | Pass | test_tc_29_confidence_exactly_at_threshold (Pass) |  |
 | TC-30 | Pass | test_tc_30_not_enough_data_for_the_ai_feature (Pass) |  |
-| TC-31 | Pass | test_tc_31_response_time_target (Pass)<br>test_tc_31b_response_time_real_model (Pass) | p50_ms=8.511, p95_ms=12.66, provider=fake<br>cold_start_ms=12.4, p50_ms=20.205, p95_ms=26.816, fallbacks=0 |
-| TC-32 | Pass | test_tc_32_concurrent_users[ok] (Pass)<br>test_tc_32_concurrent_users[slow] (Pass) | mode=ok, requests=100, p95_ms=103.763, errors=0<br>mode=slow, requests=100, p95_ms=238.775, errors=0 |
+| TC-31 | Pass | test_tc_31_response_time_target (Pass)<br>test_tc_31b_response_time_real_model (Pass) | p50_ms=8.031, p95_ms=10.221, provider=fake<br>cold_start_ms=10.3, p50_ms=18.211, p95_ms=22.056, fallbacks=0 |
+| TC-32 | Pass | test_tc_32_concurrent_users[ok] (Pass)<br>test_tc_32_concurrent_users[slow] (Pass) | mode=ok, requests=100, p95_ms=97.076, errors=0<br>mode=slow, requests=100, p95_ms=229.458, errors=0 |
 | TC-33 | Pass | test_tc_33_no_secrets_in_the_repository (Pass) |  |
 | TC-34 | Pass | test_tc_34_access_control (Pass) |  |
 | TC-35 | Pass | test_tc_35_ai_results_are_clearly_labelled (Pass) |  |
