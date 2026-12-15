@@ -28,6 +28,7 @@ from kohasearch.config import Settings
 from kohasearch.rules.privacy import PrivacyGuard
 from kohasearch.rules.sanitise import query_hash, sanitise_query
 from kohasearch.rules.uncertainty import (
+    ACTION_DROP,
     ACTION_PENDING_REVIEW,
     ACTION_SHOW_EXACT,
     ACTION_SHOW_REVIEWED,
@@ -38,17 +39,22 @@ from kohasearch.rules.uncertainty import (
     display_action,
     uncertainty_band,
 )
-from kohasearch.rules.validation import ValidationError, validate_search_request
-from kohasearch.rules.visibility import VisibilityValidator
+from kohasearch.rules.validation import SearchRequest, ValidationError, validate_search_request
+from kohasearch.rules.visibility import VisibilityResult, VisibilityValidator
 from kohasearch.search.lexical import LexicalSearcher
 from kohasearch.search.models import ResultItem, SearchResult
-from kohasearch.search.rank_fusion import RankFusion
+from kohasearch.search.rank_fusion import FusedItem, RankFusion
 from kohasearch.sidecar.repositories import CandidateRow, SidecarRepository
 
 logger = logging.getLogger("kohasearch.adapter")
 
+_LABELS = {
+    ACTION_SHOW_EXACT: LABEL_EXACT,
+    ACTION_SHOW_TENTATIVE: LABEL_TENTATIVE,
+    ACTION_SHOW_REVIEWED: LABEL_REVIEWED,
+}
+
 REASON_AI_DISABLED = "ai_disabled"
-REASON_STANDARD_ONLY = "standard_only_requested"
 REASON_NO_PROVIDER = "provider_unavailable"
 REASON_INDEX_EMPTY = "index_empty"
 REASON_TIMEOUT = "timeout"
@@ -61,6 +67,31 @@ class SemanticOutcome:
 
     hits: list[tuple[int, float]]
     reason: str | None = None
+    model_version: str | None = None
+
+
+@dataclass(frozen=True)
+class _Shown:
+    """One record that will be displayed, with its label."""
+
+    item: FusedItem
+    label: str
+    band: str | None
+    similarity: float | None
+
+
+class _StageTimer:
+    """Runs a stage function and records its duration in milliseconds."""
+
+    def __init__(self) -> None:
+        self.latency: dict[str, float] = {}
+
+    def run(self, name: str, func, *args):
+        start = time.perf_counter()
+        try:
+            return func(*args)
+        finally:
+            self.latency[name] = round((time.perf_counter() - start) * 1000, 3)
 
 
 class SearchAdapter:
@@ -134,12 +165,71 @@ class SearchAdapter:
         return hits
 
     def search(self, raw: Mapping[str, object]) -> SearchResult:
-        """Run one search. Raises ValidationError for invalid input (nothing else escapes)."""
+        """Run one search. Raises ValidationError for invalid input (nothing else escapes).
+
+        Stages: validate -> lexical -> semantic (time budget) -> fuse -> visibility rules
+        -> uncertainty/display rule -> store -> page -> audit. Each stage is a method below.
+        """
         started = time.perf_counter()
-        latency: dict[str, float] = {}
+        timer = _StageTimer()
         run_id = str(uuid.uuid4())
 
-        # 1. Privacy guard on the incoming mapping, then validation (second layer).
+        request, clean_query = timer.run("validate_ms", self._validate, raw, run_id)
+        qhash = query_hash(clean_query, self._salt)
+        method = "A" if request.standard_only else request.method
+
+        lexical_ids = timer.run("lexical_ms", self._lexical_stage, method, clean_query)
+        outcome = timer.run("semantic_ms", self._semantic_stage, method, clean_query)
+        if method == "C" and outcome.reason is not None:
+            # Dense-only cannot run: fall back to the standard (A) lexical results.
+            lexical_ids = self.lexical.search("A", clean_query, self.depth)
+
+        similarity = dict(outcome.hits)
+        fused = timer.run(
+            "fusion_ms", self.fusion.fuse, lexical_ids, [bib for bib, _ in outcome.hits]
+        )
+        fused, visibility, flags = timer.run(
+            "visibility_ms", self._visibility_stage, fused, similarity, request
+        )
+        shown, to_store, pending = timer.run(
+            "rules_ms", self._display_stage, fused, similarity, method, qhash
+        )
+
+        status = "fallback" if outcome.reason is not None else ("ok" if shown else "empty")
+        candidate_ids = timer.run(
+            "store_ms", self._store_stage, run_id, qhash, method, status, outcome, to_store, flags
+        )
+        items = self._page(shown, request.page, candidate_ids)
+        timer.latency["total_ms"] = round((time.perf_counter() - started) * 1000, 3)
+
+        result = SearchResult(
+            run_id=run_id,
+            method=method,
+            status=status,
+            items=items,
+            ranked_ids=[item.biblionumber for item in fused],
+            shown_ids=[entry.item.biblionumber for entry in shown],
+            pending_review=pending,
+            fallback_used=outcome.reason is not None,  # the "standard only" switch is a choice
+            fallback_reason=outcome.reason,
+            model_version=outcome.model_version,
+            index_built_at=self.store.built_at if self.store is not None else None,
+            lexical_count=len(lexical_ids),
+            semantic_count=len(outcome.hits),
+            fused_count=len(fused),
+            dropped_count=visibility.dropped_count
+            + visibility.dropped_reasons.get("invalid_id", 0),
+            dropped_reasons=visibility.dropped_reasons,
+            latency_ms=timer.latency,
+            flags=flags,
+        )
+        self._audit_stage(result, qhash, outcome, len(shown))
+        return result
+
+    # ------------------------------------------------------------------ stages
+
+    def _validate(self, raw: Mapping[str, object], run_id: str) -> tuple[SearchRequest, str]:
+        """Privacy guard on the incoming mapping, then validation and sanitising."""
         data = self.guard.strip_fields(
             dict(raw) if isinstance(raw, Mapping) else {}, "search_request"
         )
@@ -163,217 +253,170 @@ class SearchAdapter:
                 provider_called=False,
             )
             raise
-        latency["validate_ms"] = round((time.perf_counter() - started) * 1000, 3)
-        qhash = query_hash(clean_query, self._salt)
-        method = "A" if request.standard_only else request.method
+        return request, clean_query
 
-        # 2. Lexical stage (A, B and D; C is dense only).
-        stage = time.perf_counter()
-        lexical_stream = (
+    def _lexical_stage(self, method: str, query: str) -> list[int]:
+        """Lexical ids for A, B and D (D uses the configured stream). C has none."""
+        if method not in ("A", "B", "D"):
+            return []
+        stream = (
             method
             if method in ("A", "B")
             else str(self.settings.get("search.hybrid_lexical_stream"))
         )
-        lexical_ids: list[int] = []
-        if method in ("A", "B", "D"):
-            lexical_ids = self.lexical.search(lexical_stream, clean_query, self.depth)
-        latency["lexical_ms"] = round((time.perf_counter() - stage) * 1000, 3)
+        return self.lexical.search(stream, query, self.depth)
 
-        # 3. Semantic stage under the time budget (C and D only).
+    def _semantic_stage(self, method: str, query: str) -> SemanticOutcome:
+        """Semantic hits under the time budget, or a fallback reason (C and D only)."""
         outcome = SemanticOutcome(hits=[])
-        model_version: str | None = None
-        stage = time.perf_counter()
-        if method in ("C", "D"):
-            if request.standard_only:
-                outcome.reason = REASON_STANDARD_ONLY
-            elif not self.ai_enabled:
-                outcome.reason = REASON_AI_DISABLED
-            elif self.provider is None:
-                outcome.reason = REASON_NO_PROVIDER
-            elif self.store is None or len(self.store) == 0:
-                outcome.reason = REASON_INDEX_EMPTY
-            else:
-                future = self._executor.submit(self._semantic_call, clean_query)
-                try:
-                    outcome.hits = future.result(timeout=self.timeout_s)
-                    model_version = self.store.model_version
-                except concurrent.futures.TimeoutError:
-                    future.cancel()
-                    outcome.reason = REASON_TIMEOUT
-                except ProviderError as exc:
-                    outcome.reason = exc.reason_code
-                except StaleIndexError as exc:
-                    outcome.reason = exc.reason_code
-        elif method in ("A", "B") and request.standard_only:
-            outcome.reason = None
-        latency["semantic_ms"] = round((time.perf_counter() - stage) * 1000, 3)
+        if method not in ("C", "D"):
+            return outcome
+        if not self.ai_enabled:
+            outcome.reason = REASON_AI_DISABLED
+        elif self.provider is None:
+            outcome.reason = REASON_NO_PROVIDER
+        elif self.store is None or len(self.store) == 0:
+            outcome.reason = REASON_INDEX_EMPTY
+        else:
+            future = self._executor.submit(self._semantic_call, query)
+            try:
+                outcome.hits = future.result(timeout=self.timeout_s)
+                outcome.model_version = self.store.model_version
+            except concurrent.futures.TimeoutError:
+                future.cancel()
+                outcome.reason = REASON_TIMEOUT
+            except (ProviderError, StaleIndexError) as exc:
+                outcome.reason = exc.reason_code
+        return outcome
 
-        # The patron's "standard search only" switch is a choice, not a fallback.
-        fallback_used = outcome.reason is not None
-        fallback_reason = outcome.reason
-        if method == "C" and outcome.reason is not None:
-            # Dense-only cannot run: fall back to the standard (A) lexical results.
-            lexical_ids = self.lexical.search("A", clean_query, self.depth)
-
-        # 4. Fusion.
-        stage = time.perf_counter()
-        similarity = dict(outcome.hits)
-        semantic_ids = [bib for bib, _ in outcome.hits]
-        fused = self.fusion.fuse(lexical_ids, semantic_ids)
-        latency["fusion_ms"] = round((time.perf_counter() - stage) * 1000, 3)
-
-        # 5. Visibility rules on the whole fused list (every method).
-        stage = time.perf_counter()
+    def _visibility_stage(
+        self, fused: list[FusedItem], similarity: dict[int, float], request: SearchRequest
+    ) -> tuple[list[FusedItem], VisibilityResult, list[str]]:
+        """Apply the visibility rules to the whole fused list (every method)."""
         visibility = self.validator.filter(
             [item.biblionumber for item in fused], request.branch, request.itype
         )
         visible = set(visibility.visible_ids)
-        fused = [item for item in fused if item.biblionumber in visible]
-        latency["visibility_ms"] = round((time.perf_counter() - stage) * 1000, 3)
         flags: list[str] = []
         semantic_dropped = [b for b in visibility.dropped_ids if b in similarity]
         if semantic_dropped or visibility.dropped_reasons.get("invalid_id"):
             flags.append("ai_output_blocked_by_rule")
+        return [item for item in fused if item.biblionumber in visible], visibility, flags
 
-        # 6. Uncertainty rule and labels.
-        stage = time.perf_counter()
+    def _action(self, method: str, source: str, band: str | None, review: str | None) -> str:
+        """Display action per method: D applies the uncertainty rule, C shows all, A/B exact."""
+        if method == "D":
+            return display_action(source, band, review)
+        if method == "C" and source == "semantic":
+            return ACTION_SHOW_TENTATIVE
+        return ACTION_SHOW_EXACT
+
+    def _display_stage(
+        self, fused: list[FusedItem], similarity: dict[int, float], method: str, qhash: str
+    ) -> tuple[list[_Shown], list[CandidateRow], int]:
+        """Uncertainty bands, labels, and which candidates are stored or pending."""
         reviews = self.sidecar.review_outcomes_for_hash(qhash) if method == "D" else {}
-        records = self.catalog.get_records([item.biblionumber for item in fused])
-        shown: list[tuple[object, str, str | None, float | None]] = []
+        shown: list[_Shown] = []
         to_store: list[CandidateRow] = []
         pending = 0
         for rank, item in enumerate(fused, start=1):
             sim = similarity.get(item.biblionumber)
             band = uncertainty_band(sim, self.high, self.low) if sim is not None else None
-            if method == "D":
-                action = display_action(item.source, band, reviews.get(item.biblionumber))
-            elif method == "C":
-                action = ACTION_SHOW_TENTATIVE if item.source == "semantic" else ACTION_SHOW_EXACT
-            else:
-                action = ACTION_SHOW_EXACT
+            action = self._action(method, item.source, band, reviews.get(item.biblionumber))
+            if action == ACTION_DROP:
+                continue
+            rounded = round(sim, 6) if sim is not None else None
+            to_store.append(CandidateRow(item.biblionumber, rank, item.source, rounded, band))
             if action == ACTION_PENDING_REVIEW:
                 pending += 1
-            if action in (
-                ACTION_SHOW_EXACT,
-                ACTION_SHOW_TENTATIVE,
-                ACTION_SHOW_REVIEWED,
-                ACTION_PENDING_REVIEW,
-            ):
-                to_store.append(
-                    CandidateRow(
-                        item.biblionumber,
-                        rank,
-                        item.source,
-                        round(sim, 6) if sim is not None else None,
-                        band,
-                    )
-                )
-            if action == ACTION_SHOW_EXACT:
-                shown.append((item, LABEL_EXACT, band, sim))
-            elif action == ACTION_SHOW_TENTATIVE:
-                shown.append((item, LABEL_TENTATIVE, band, sim))
-            elif action == ACTION_SHOW_REVIEWED:
-                shown.append((item, LABEL_REVIEWED, band, sim))
-        latency["rules_ms"] = round((time.perf_counter() - stage) * 1000, 3)
+            else:
+                shown.append(_Shown(item, _LABELS[action], band, rounded))
+        return shown, to_store, pending
 
-        # 7. Store the run and candidates (sidecar failure never breaks the search).
-        status = "fallback" if fallback_used else ("empty" if not shown else "ok")
-        candidate_ids: dict[int, str] = {}
-        stage = time.perf_counter()
+    def _store_stage(
+        self,
+        run_id: str,
+        qhash: str,
+        method: str,
+        status: str,
+        outcome: SemanticOutcome,
+        to_store: list[CandidateRow],
+        flags: list[str],
+    ) -> dict[int, str]:
+        """Store the run and candidates. A sidecar failure never breaks the search."""
         try:
-            candidate_ids = self.sidecar.insert_run(
+            return self.sidecar.insert_run(
                 run_id,
                 qhash,
                 method,
                 status,
-                model_version,
+                outcome.model_version,
                 int(self.settings.get("retention.search_days")),
                 to_store,
             )
         except Exception as exc:  # noqa: BLE001 - any storage failure must not break search
             logger.error("sidecar write failed: %s", type(exc).__name__)
             flags.append("sidecar_write_failed")
-        latency["store_ms"] = round((time.perf_counter() - stage) * 1000, 3)
+            return {}
 
-        # 8. Page of results.
-        start_index = (request.page - 1) * self.page_size
-        page = shown[start_index : start_index + self.page_size]
+    def _page(
+        self, shown: list[_Shown], page: int, candidate_ids: dict[int, str]
+    ) -> list[ResultItem]:
+        """One page of display items with titles from the catalog."""
+        start = (page - 1) * self.page_size
+        entries = shown[start : start + self.page_size]
+        records = self.catalog.get_records([e.item.biblionumber for e in entries])
         items = []
-        for position, (item, label, band, sim) in enumerate(page, start=start_index + 1):
-            record = records.get(item.biblionumber, {})
+        for position, entry in enumerate(entries, start=start + 1):
+            record = records.get(entry.item.biblionumber, {})
             items.append(
                 ResultItem(
-                    biblionumber=item.biblionumber,
+                    biblionumber=entry.item.biblionumber,
                     title=str(record.get("title", "")),
                     author=str(record.get("author") or ""),
                     rank=position,
-                    source=item.source,
-                    label=label,
-                    similarity=round(sim, 6) if sim is not None else None,
-                    band=band,
-                    candidate_id=candidate_ids.get(item.biblionumber),
+                    source=entry.item.source,
+                    label=entry.label,
+                    similarity=entry.similarity,
+                    band=entry.band,
+                    candidate_id=candidate_ids.get(entry.item.biblionumber),
                 )
             )
-        latency["total_ms"] = round((time.perf_counter() - started) * 1000, 3)
-        if not shown and status != "fallback":
-            status = "empty"
+        return items
 
-        result = SearchResult(
-            run_id=run_id,
-            method=method,
-            status=status,
-            items=items,
-            ranked_ids=[item.biblionumber for item in fused],
-            shown_ids=[entry[0].biblionumber for entry in shown],
-            pending_review=pending,
-            fallback_used=fallback_used,
-            fallback_reason=fallback_reason,
-            model_version=model_version,
-            index_built_at=self.store.built_at if self.store is not None else None,
-            lexical_count=len(lexical_ids),
-            semantic_count=len(semantic_ids),
-            fused_count=len(fused),
-            dropped_count=visibility.dropped_count
-            + visibility.dropped_reasons.get("invalid_id", 0),
-            dropped_reasons=visibility.dropped_reasons,
-            latency_ms=latency,
-            flags=flags,
-        )
-
-        # 9. Audit log (no raw query, no identity, no keys).
+    def _audit_stage(
+        self, result: SearchResult, qhash: str, outcome: SemanticOutcome, shown_count: int
+    ) -> None:
+        """One audit line: no raw query, no identity, no keys."""
         sims = [s for _, s in outcome.hits]
+        bands = [uncertainty_band(s, self.high, self.low) for s in sims]
         self.audit.log_search(
             {
-                "run_id": run_id,
+                "run_id": result.run_id,
                 "query_hash": qhash,
-                "method": method,
-                "status": status,
-                "model_version": model_version,
+                "method": result.method,
+                "status": result.status,
+                "model_version": result.model_version,
                 "index_built_at": result.index_built_at,
                 "lexical_count": result.lexical_count,
                 "semantic_count": result.semantic_count,
                 "fused_count": result.fused_count,
                 "dropped_count": result.dropped_count,
                 "dropped_reasons": result.dropped_reasons,
-                "shown_count": len(shown),
-                "pending_review": pending,
-                "fallback_used": fallback_used,
-                "fallback_reason": fallback_reason,
-                "latency_ms": latency,
+                "shown_count": shown_count,
+                "pending_review": result.pending_review,
+                "fallback_used": result.fallback_used,
+                "fallback_reason": result.fallback_reason,
+                "latency_ms": result.latency_ms,
                 "similarity_summary": {
                     "max": round(max(sims), 4) if sims else None,
                     "min": round(min(sims), 4) if sims else None,
-                    "count_high": sum(
-                        1 for s in sims if uncertainty_band(s, self.high, self.low) == "high"
-                    ),
-                    "count_medium": sum(
-                        1 for s in sims if uncertainty_band(s, self.high, self.low) == "medium"
-                    ),
+                    "count_high": bands.count("high"),
+                    "count_medium": bands.count("medium"),
                 },
-                "flags": flags,
+                "flags": result.flags,
             }
         )
-        return result
 
     def close(self) -> None:
         """Stop the worker threads."""
