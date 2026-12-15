@@ -52,7 +52,7 @@ On Linux/macOS the same steps are available as `make setup`, `make data`, and so
 
 ## Status
 - **Built:** catalog simulation, rules, baselines A and B, semantic index, adapter with fallback, sidecar store, review queue, audit log, web UI (S1–S7), CLI, evaluation harness, load test.
-- **Tests:** all 39 lecturer test cases pass. The full suite gives 75 passed, including the real-model tests (`reports/test_report.md`, `reports/junit.xml`).
+- **Tests:** all 39 lecturer test cases pass. The full suite gives 76 passed, including the real-model tests (`reports/test_report.md`, `reports/junit.xml`).
 - **Evaluation results are not included until the evaluation is run with human relevance labels.**
   - `data/eval/judging_pool.csv` is ready, and every `relevant` cell is empty.
   - Recall@10 and nDCG@10 are **Not run**. `run_eval.py` refuses to compute them until `data/eval/qrels.csv` exists.

@@ -39,7 +39,7 @@ self._audit_stage(result, qhash, outcome, len(shown))
 ## Behaviour check
 - **Before:** the last full non-real-model run before the refactor gave 66 passed, 3 skipped. The 3 tests needed the mini fixture, which did not exist yet.
 - **Right after, with no test changes:** `pytest -m "not real_model"` gave 69 passed, 1 failed. The failure was TC-33, an unrelated secret-scan finding in the local `.env` (D-03).
-- **Final full suite, including the real-model tests:** 75 passed (`reports/pytest_full_output.txt`, `reports/junit.xml`).
+- **Final full suite, including the real-model tests:** 75 passed. One more test was added later for D-05, so the current reports show 76.
 
 External behaviour (result fields, audit fields, stored rows) is unchanged. One deliberate difference: titles are now read only for the displayed page instead of for every fused record.
 

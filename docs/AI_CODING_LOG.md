@@ -1,10 +1,10 @@
 # AI coding log
 
-**Tool:** Claude Code (Anthropic), working in this repository on 11–12 Dec 2026 from the brief written by the group (`brief.md`, kept locally, not published).
+**Tool:** Claude Code (Anthropic), working in this repository on 11–12 and 15 Dec 2026 from the brief written by the group (`brief.md`, kept locally, not published).
 
 **What it did:** Claude Code drafted the code, tests, scripts and documentation. It also ran the data pipeline, index build, tests, evaluation harness and scans in this folder.
 
-**What it did not do:** it made no git commits. Each group member must review the parts they own (see `CONTRIBUTIONS.md`), understand them and commit them under their own identity.
+**What it did not do:** it did not judge relevance or tune thresholds. On 15 Dec 2026 it made the first commits and pushed them at Hassan's request, under Hassan's identity with a co-author line. Each group member must review the parts they own (see `CONTRIBUTIONS.md`), understand them and commit their changes under their own identity.
 
 Only real events from these sessions are listed. Each line says who caught the problem.
 
@@ -19,6 +19,8 @@ Only real events from these sessions are listed. Each line says who caught the p
 | 6 | The first secret scan flagged three things: the model revision hashes, a test-only env value in `tests/conftest.py`, and literal placeholder values written into `.github/workflows/ci.yml`. | detect-secrets | Inline `pragma: allowlist secret` on hashes and test values. CI now generates random values at run time instead of literals. | `reports/secret_scan_initial_3_false_positives.json` |
 | 7 | Claude's first draft of `SearchAdapter.search` was one 242-line method (radon CC 59). It held a dead branch (`elif ... standard_only: outcome.reason = None`) and an unused constant. | radon report | Refactored into named stages (CC 10). | `REFACTORING.md` |
 | 8 | 98 lint findings on the first `ruff check` of the draft. Most were long lines; there were also import-order and naming issues. | ruff | `ruff format`, `ruff --fix`, and manual fixes; justified ignores are listed in `pyproject.toml`. | `reports/lint_report_initial.txt` vs `reports/lint_report.txt` |
+| 9 | **Defect D-05:** Claude reported the secret scan as clean on Windows, but the scanner was silently skipping files it could not decode. | The first CI run on Linux | UTF-8 mode, plus a regression test with a planted random key. | `DEFECT_LOG.md` |
+| 10 | The README said Python 3.11 works, but the pinned numpy 2.5.5 needs 3.12 or newer. | Claude, checking package metadata before the first push | README, `pyproject.toml` and DECISIONS now say 3.12+. | `pyproject.toml` |
 
 ## Things the humans must still check
 - **Synonyms:** `config/synonyms.yaml` was drafted by Claude. T06 owner to review.

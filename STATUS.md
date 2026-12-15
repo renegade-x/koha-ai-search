@@ -10,13 +10,13 @@
 | Queries + judging pool | 84 drafted queries (6 groups × 14; dev 36 / test 48). Pool: 1,455 rows, every `relevant` cell empty. | `data/eval/` |
 | Dev evaluation run (label-free) | Zero-result rate: A 52.8%, B 0%, C 0%, D 16.7%, D_raw 0%. Unauthorized results: 0 for all. p95 latency: A 14.5 ms, B 17.6 ms, C 42.4 ms, D 40.4 ms. | `results/20261211T220355Z_dev/metrics.json` |
 | Load test (method D, real model) | 60 sequential: p95 42.6 ms, 0 errors. 100 over 10 threads: p95 231.6 ms, 0 errors, 100 unique run ids. | `reports/load_test_output.txt` |
-| Full test suite incl. real-model tests | **75 passed**; all 39 lecturer TCs Pass | `reports/pytest_full_output.txt`, `reports/junit.xml`, `reports/test_report.md` |
+| Full test suite incl. real-model tests | **76 passed**; all 39 lecturer TCs Pass | `reports/pytest_full_output.txt`, `reports/junit.xml`, `reports/test_report.md` |
 | Coverage (statements + branches) | rules 96%, search 95%, sidecar 92%, ai 95% | `reports/coverage_by_package.md`, `reports/coverage.xml` |
 | Lint | `ruff check` clean; 65 files formatted | `reports/lint_report.txt` (first run: `lint_report_initial.txt`, 98 findings) |
 | Complexity | Average A (3.08). `SearchAdapter.search` went from F (59) to B (10). | `reports/radon_cc.txt`, `radon_mi.txt`, `docs/REFACTORING.md` |
 | Import graph | 33 package edges; no layering violations | `reports/import_graph.mmd`, `.dot` |
-| Secret scan (detect-secrets) | 0 findings in the working tree and the git history | `reports/secret_scan.json` |
-| Defects | D-01 to D-04 found and fixed, each retested | `docs/DEFECT_LOG.md` |
+| Secret scan (detect-secrets) | 0 findings in the working tree and the git history. Until D-05 was fixed on 15 Dec, files with non-ASCII text were silently skipped on Windows, so earlier clean results were not reliable. Three data-hash files are left out of the history scan (`HISTORY_EXCLUDES`). | `reports/secret_scan.json` |
+| Defects | D-01 to D-05 found and fixed, each retested | `docs/DEFECT_LOG.md` |
 
 ## Not done: needs the humans
 1. **Commits by Talal.** The repository is at https://github.com/renegade-x/koha-ai-search. The first commits are all from Hassan's identity (`docs/CONTRIBUTIONS.md`). Talal reviews T06, T08, T09, T10 and T11 and commits changes from Talal's own identity.
