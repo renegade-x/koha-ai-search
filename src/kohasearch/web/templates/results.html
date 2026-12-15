@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Results{% endblock %}
+{% block body %}
+<h1>Results for &ldquo;{{ q }}&rdquo;</h1>
+{% include "_notice.html" %}
+<p class="note">
+ {% if args.get('standard') == '1' %}Standard search only. <a href="{{ url_for('processing', q=q, branch=args.get('branch', '')) }}">Include AI related results</a>
+ {% else %}<a href="{{ url_for('processing', q=q, branch=args.get('branch', ''), standard='1') }}">Use standard search only</a>{% endif %}
+</p>
+{% if result.exact_items %}
+<h2>Exact matches</h2>
+<ol>{% for item in result.exact_items %}{% include "_item.html" %}{% endfor %}</ol>
+{% endif %}
+{% if result.ai_items %}
+<h2>AI related (tentative)</h2>
+<p class="note">These suggestions come from an AI similarity search. They are not verified and may not match your search.</p>
+<ol>{% for item in result.ai_items %}{% include "_item.html" %}{% endfor %}</ol>
+{% endif %}
+{% if result.pending_review %}<p class="note">{{ result.pending_review }} other possible match(es) are waiting for librarian review and are not shown.</p>{% endif %}
+<p><a href="{{ url_for('results', q=q, branch=args.get('branch', ''), standard=args.get('standard', '0'), page=(args.get('page', '1')|int) + 1) }}">Next page</a></p>
+{% endblock %}

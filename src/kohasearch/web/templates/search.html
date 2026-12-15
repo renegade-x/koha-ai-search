@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Search{% endblock %}
+{% block body %}
+<h1>Search the catalog</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form action="{{ url_for('processing') }}" method="get">
+ <input name="q" size="60" maxlength="256" value="{{ values.get('q', '') }}" aria-label="Search terms">
+ <select name="branch" aria-label="Library">
+  <option value="">All libraries</option>
+  {% for code, name in branches %}<option value="{{ code }}" {% if values.get('branch') == code %}selected{% endif %}>{{ name }}</option>{% endfor %}
+ </select>
+ <label><input type="checkbox" name="standard" value="1" {% if values.get('standard') == '1' %}checked{% endif %}> Use standard search only</label>
+ <button type="submit">Search</button>
+</form>
+<p class="note">Results found by the standard keyword search are labelled <span class="label-exact">Exact match</span>.
+Extra suggestions from the AI related search are labelled <span class="label-ai">AI related (tentative)</span> and may be wrong.</p>
+{% endblock %}

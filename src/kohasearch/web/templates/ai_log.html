@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}AI log{% endblock %}
+{% block body %}
+<h1>AI search log (latest 100 events)</h1>
+<p class="note">No raw query text, patron identity or keys are logged.</p>
+<table border="1" cellpadding="3" style="font-size:12px">
+<tr><th>Time</th><th>Event</th><th>Method</th><th>Model</th><th>Counts (lex/sem/fused/dropped)</th><th>Fallback</th><th>Total ms</th></tr>
+{% for e in events %}<tr><td>{{ e.logged_at }}</td><td>{{ e.event }}</td><td>{{ e.method }}</td><td>{{ e.model_version }}</td>
+<td>{{ e.lexical_count }}/{{ e.semantic_count }}/{{ e.fused_count }}/{{ e.dropped_count }}</td><td>{{ e.fallback_reason }}</td>
+<td>{{ e.latency_ms.total_ms if e.latency_ms else '' }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

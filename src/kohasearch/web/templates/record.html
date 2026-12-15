@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}{{ record.title }}{% endblock %}
+{% block body %}
+<h1>{{ record.title }}{% if record.subtitle %}: {{ record.subtitle }}{% endif %}</h1>
+<p>{{ record.author or 'Unknown author' }}</p>
+<p class="notice" id="why-shown"><strong>Why shown:</strong> {{ why }}</p>
+{% if record.subjects %}<p><strong>Subjects:</strong> {{ record.subjects }}</p>{% endif %}
+{% if record.summary %}<p><strong>Summary:</strong> {{ record.summary }}</p>{% endif %}
+<h2>Copies (synthetic holdings)</h2>
+<table border="1" cellpadding="4"><tr><th>Library</th><th>Barcode</th><th>Type</th><th>Status</th></tr>
+{% for it in items %}<tr><td>{{ it.branchname }}</td><td>{{ it.barcode }}</td><td>{{ it.itype }}</td>
+<td>{% if it.withdrawn %}Withdrawn{% elif it.notforloan %}Not for loan{% else %}Available{% endif %}</td></tr>{% endfor %}
+</table>
+{% if back %}<p><a href="{{ back }}">Back to results</a></p>{% endif %}
+{% endblock %}

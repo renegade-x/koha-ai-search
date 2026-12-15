@@ -1,0 +1,6 @@
+{% if result.fallback_used %}
+<div class="notice" role="status" id="fallback-notice">
+ <strong>Showing standard search results.</strong> {{ notice or 'Related (AI) search was not used.' }}
+ You can keep using these results. <a href="{{ url_for('processing') }}?{{ request.query_string.decode() }}">Retry</a>
+</div>
+{% endif %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}No results{% endblock %}
+{% block body %}
+<h1>No results for &ldquo;{{ q }}&rdquo;</h1>
+{% include "_notice.html" %}
+<p id="empty-state">We could not find matching records.</p>
+<ul><li>Check the spelling.</li><li>Use fewer or more general words.</li><li>Remove the library limit.</li></ul>
+<p><a href="{{ url_for('search_form') }}">Edit search</a></p>
+{% endblock %}

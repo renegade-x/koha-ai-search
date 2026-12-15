@@ -1,0 +1,13 @@
+<li>
+ <span class="{{ 'label-exact' if item.source != 'semantic' else 'label-ai' }}">{{ item.label }}</span>
+ <a href="{{ url_for('record', biblionumber=item.biblionumber, label=item.label, back=request.full_path) }}">{{ item.title }}</a>
+ {% if item.author %}by {{ item.author }}{% endif %}
+ {% if item.band %}<span class="note">&middot; similarity band: {{ item.band }} (a ranking signal, not a probability)</span>{% endif %}
+ <form class="inline" method="post" action="{{ url_for('feedback') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="run_id" value="{{ result.run_id }}">
+  <input type="hidden" name="biblionumber" value="{{ item.biblionumber }}">
+  <input type="hidden" name="back" value="{{ request.full_path }}">
+  <button name="vote" value="useful">Useful</button><button name="vote" value="not_useful">Not useful</button>
+ </form>
+</li>

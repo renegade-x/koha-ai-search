@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Librarian review{% endblock %}
+{% block body %}
+<h1>Tentative AI matches: Pending Review</h1>
+{% if message %}<p class="notice">{{ message }}</p>{% endif %}
+<p class="note">Similarity is a ranking signal from the embedding model, not a probability that the match is correct.
+Queries are not stored, only a hash, so the patron's words are not shown. <a href="{{ url_for('ai_log') }}">AI log</a> &middot; <a href="{{ url_for('logout') }}">Log out</a></p>
+{% if not pending %}<p>No candidates are waiting for review.</p>{% endif %}
+<table border="1" cellpadding="4">
+<tr><th>Record</th><th>Band</th><th>Similarity</th><th>Model</th><th>Note</th><th>Actions</th></tr>
+{% for c in pending %}
+<tr><td><a href="{{ url_for('record', biblionumber=c.biblionumber) }}">{{ c.title }}</a><br><span class="note">{{ c.author }}</span></td>
+<td>{{ c.uncertainty_band }}</td><td>{{ '%.3f'|format(c.similarity) }}</td><td class="note">{{ c.model_version }}</td><td>{{ c.note }}</td>
+<td><form method="post" action="{{ url_for('review_action', candidate_id=c.candidate_id) }}">
+ <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+ <input name="note" maxlength="500" placeholder="note" aria-label="Note">
+ <button name="action" value="accept">Accept</button>
+ <button name="action" value="edit_note">Edit note</button>
+ <button name="action" value="reject">Reject</button>
+ <button name="action" value="regenerate">Regenerate</button>
+</form></td></tr>
+{% endfor %}
+</table>
+{% endblock %}
